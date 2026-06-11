@@ -1,40 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Veintiuno</title>
+    <title>Veintiuno - BlackJack</title>
 
+    <!-- Hojas de estilo -->
     <link rel="stylesheet" href="style.css" />
 
-    <!-- Lodash -->
-    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+    <!-- Librerías Externas (Lodash para barajar) -->
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js" defer></script>
+    
+    <!-- Lógica del Juego -->
+    <script src="script.js" defer></script>
   </head>
-  <h1>borrame</h1>
-
+  
   <body>
-    <div class="Botones">
-      <button class="boton" id="boton_juego_nuevo">Juego Nuevo</button>
+    <!-- Encabezado principal del juego -->
+    <header>
+      <h1>BlackJack-Ricardo</h1>
+      
+      <div class="Botones">
+        <button class="boton" id="boton_juego_nuevo">Juego Nuevo</button>
+        <button class="boton" id="boton_pedir_carta">Pedir Carta</button>
+        <button class="boton" id="boton_parar">Parar</button>
+      </div>
+    </header>
 
-      <button class="boton" id="boton_pedir_carta">Pedir Carta</button>
+    <!-- Tablero principal de juego -->
+    <main class="tablero">
+      <!-- Sección del Jugador -->
+      <section class="zona-juego">
+        <h2>
+          Jugador - <small id="puntos_jugador">0</small>
+        </h2>
+        <div class="mesa_cartas" id="cartas_jugador"></div>
+      </section>
 
-      <button class="boton" id="boton_parar">Parar</button>
-    </div>
-
-    <h1>
-      Jugador -
-      <small id="puntos_jugador">0</small>
-    </h1>
-
-    <div class="mesa_cartas" id="cartas_jugador"></div>
-
-    <h1>
-      PC -
-      <small id="puntos_pc">0</small>
-    </h1>
-
-    <div class="mesa_cartas" id="cartas_pc"></div>
-
-    <script src="script.js"></script>
+      <!-- Sección de la Inteligencia Artificial -->
+      <section class="zona-juego">
+        <h2>
+          PC - <small id="puntos_pc">0</small>
+        </h2>
+        <div class="mesa_cartas" id="cartas_pc"></div>
+      </section>
+    </main>
   </body>
 </html>

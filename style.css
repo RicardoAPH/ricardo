@@ -1,55 +1,151 @@
+/* ==========================================
+   Configuración General y Estilos Base
+   ========================================== */
 body {
-  background-color: #0b6623;
+  background-color: #0b6623; /* Verde tapete de casino */
   margin: 0;
+  padding: 0;
   color: white;
   text-align: center;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.Botones {
+header {
   margin-top: 20px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+  text-shadow: 2px 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+h2 {
+  font-size: 24px;
+  margin-top: 10px;
+  margin-bottom: 5px;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+small {
+  color: gold;
+  font-size: 28px;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+/* ==========================================
+   Sección de Controles (Botones)
+   ========================================== */
+.Botones {
+  margin-bottom: 15px;
 }
 
 .boton {
-  padding: 12px 20px;
-  margin: 5px;
+  padding: 12px 24px;
+  margin: 6px;
   border: none;
   border-radius: 8px;
   background-color: #1e88e5;
   color: white;
   cursor: pointer;
   font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
 }
 
 .boton:hover {
   background-color: #1565c0;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.boton:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .boton:disabled {
-  background-color: gray;
+  background-color: #555555;
+  color: #aaaaaa;
   cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
+/* Diseños específicos opcionales para botones individuales */
+#boton_juego_nuevo {
+  background-color: #2e7d32; /* Verde oscuro para iniciar */
+}
+#boton_juego_nuevo:hover {
+  background-color: #1b5e20;
+}
+
+#boton_parar {
+  background-color: #d32f2f; /* Rojo para plantarse */
+}
+#boton_parar:hover {
+  background-color: #c62828;
+}
+
+/* ==========================================
+   Tablero de Juego y Contenedores
+   ========================================== */
+.tablero {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.zona-juego {
+  background-color: rgba(0, 0, 0, 0.15); /* Fondo sutil para separar áreas */
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* La Mesa donde caen las cartas */
 .mesa_cartas {
-  min-height: 240px;
-  padding: 20px;
+  min-height: 200px;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; /* Permite saltos de línea si se llenan de cartas */
 }
 
+/* ==========================================
+   Diseño e Interacción de las Cartas
+   ========================================== */
 .carta {
-  width: 140px;
-  margin-left: -70px;
-  position: relative;
-  transition: transform 0.3s;
+  width: 130px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s ease, margin 0.25s ease;
+  
+  /* Margen base para separar del texto */
+  margin: 10px 5px; 
 }
 
+/* Efecto abanico: Se aplica margen negativo SOLO a partir de la segunda carta */
+.mesa_cartas .carta + .carta {
+  margin-left: -55px; 
+}
+
+/* Animación fluida al pasar el mouse sobre una carta */
 .carta:hover {
-  transform: translateY(-10px);
-}
-
-h1 {
-  margin-top: 20px;
-}
-
-small {
-  color: gold;
+  transform: translateY(-25px) rotate(2deg);
+  z-index: 50; /* Hace que se ponga al frente de las demás cartas encimadas */
+  cursor: pointer;
 }
