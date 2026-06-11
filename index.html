@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veintiuno</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Lodash -->
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+  </head>
+  <h1>borrame</h1>
+
+  <body>
+    <div class="Botones">
+      <button class="boton" id="boton_juego_nuevo">Juego Nuevo</button>
+
+      <button class="boton" id="boton_pedir_carta">Pedir Carta</button>
+
+      <button class="boton" id="boton_parar">Parar</button>
+    </div>
+
+    <h1>
+      Jugador -
+      <small id="puntos_jugador">0</small>
+    </h1>
+
+    <div class="mesa_cartas" id="cartas_jugador"></div>
+
+    <h1>
+      PC -
+      <small id="puntos_pc">0</small>
+    </h1>
+
+    <div class="mesa_cartas" id="cartas_pc"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+body {
+  background-color: #0b6623;
+  margin: 0;
+  color: white;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.Botones {
+  margin-top: 20px;
+}
+
+.boton {
+  padding: 12px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background-color: #1e88e5;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.boton:hover {
+  background-color: #1565c0;
+}
+
+.boton:disabled {
+  background-color: gray;
+  cursor: not-allowed;
+}
+
+.mesa_cartas {
+  min-height: 240px;
+  padding: 20px;
+}
+
+.carta {
+  width: 140px;
+  margin-left: -70px;
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.carta:hover {
+  transform: translateY(-10px);
+}
+
+h1 {
+  margin-top: 20px;
+}
+
+small {
+  color: gold;
+}
